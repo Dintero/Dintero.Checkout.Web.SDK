@@ -30,7 +30,7 @@
         "url": "https://github.com/Dintero/Dintero.Checkout.Web.SDK/issues"
     },
     "devDependencies": {
-        "@biomejs/biome": "2.6.8",
+        "@biomejs/biome": "2.6.9",
         "@vitest/browser": "5.1.1",
         "@vitest/browser-webdriverio": "5.0.0",
         "tsdown": "0.23.7",
