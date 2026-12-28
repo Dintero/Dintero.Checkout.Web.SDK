@@ -7,3 +7,6 @@ permissions:
     skills: false
 overrides:
   minimatch@>=7.0.0 <11.0.1: ^11.0.1
+minimumReleaseAgeExclude:
+  - minimatch@11.0.25
+  - glob@15.0.14
