@@ -35,11 +35,9 @@ jobs:
         with:
           chrome-version: "148.0.7778.167"
           install-dependencies: true
-          install-chromedriver: true
 
       - env:
           CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
-          CHROMEDRIVER_PATH: ${{ steps.setup-chrome.outputs.chromedriver-path }}
         run: make test lint build
 
       - name: Check if package.json version is already released

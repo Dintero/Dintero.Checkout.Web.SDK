@@ -1,27 +1,22 @@
-import { webdriverio } from "@vitest/browser-webdriverio";
+import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
     test: {
         silent: "passed-only",
         browser: {
-            provider: webdriverio({
-                capabilities: {
-                    browserName: "chrome",
-                    "wdio:enforceWebDriverClassic": true,
-                    "goog:chromeOptions": {
-                        binary: process.env.CHROME_BIN,
-                        args: [
-                            "--headless=new",
-                            "--no-sandbox",
-                            "--disable-dev-shm-usage",
-                        ],
-                    },
+            provider: playwright({
+                launchOptions: {
+                    // Use the browser from "make browser" unless CHROME_BIN is set
+                    ...(process.env.CHROME_BIN
+                        ? { executablePath: process.env.CHROME_BIN }
+                        : { channel: "chromium" }),
+                    args: ["--no-sandbox", "--disable-dev-shm-usage"],
                 },
             }),
             enabled: true,
             headless: true,
-            instances: [{ browser: "chrome" }],
+            instances: [{ browser: "chromium" }],
         },
     },
 });

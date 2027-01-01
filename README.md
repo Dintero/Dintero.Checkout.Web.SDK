@@ -466,7 +466,7 @@ pinned pnpm version from `package.json`.
 
 ```bash
 make build   # type check and build to dist/
-make test    # run tests in headless Chrome (set CHROME_BIN if Chrome is not on the default path)
+make test    # run tests in headless Chrome (downloads a browser on first run, set CHROME_BIN to use your own Chrome)
 make lint    # run biome checks
 make watch   # rebuild on changes
 ```

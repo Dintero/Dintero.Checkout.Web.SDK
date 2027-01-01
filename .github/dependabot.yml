@@ -14,8 +14,8 @@ updates:
       semver-minor-days: 7
       semver-patch-days: 7
     groups:
-      vitest-webdriverio:
+      vitest-playwright:
         patterns:
           - "@vitest/*"
           - "vitest"
-          - "webdriverio"
+          - "playwright"
