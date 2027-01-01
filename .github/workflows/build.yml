@@ -26,12 +26,10 @@ jobs:
         with:
           chrome-version: "148.0.7778.167"
           install-dependencies: true
-          install-chromedriver: true
       - run: make dependencies
       - run: make lint
       - env:
           CHROME_BIN: ${{ steps.setup-chrome.outputs.chrome-path }}
-          CHROMEDRIVER_PATH: ${{ steps.setup-chrome.outputs.chromedriver-path }}
         run: make test
       - run: make build
 

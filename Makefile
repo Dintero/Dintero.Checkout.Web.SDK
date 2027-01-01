@@ -1,6 +1,6 @@
 DEPENDENCY_FILES := package.json pnpm-lock.yaml pnpm-workspace.yaml
 INSTALLED_MARKER := node_modules/.installed
-TARGETS := help dependencies lint test build watch clean publish release bump-version
+TARGETS := help dependencies browser lint test build watch clean publish release bump-version
 
 .PHONY: $(TARGETS)
 
@@ -13,6 +13,13 @@ $(INSTALLED_MARKER): $(DEPENDENCY_FILES)
 	corepack enable pnpm 2>/dev/null || command -v pnpm >/dev/null
 	pnpm install --frozen-lockfile
 	touch $@
+
+# Download the browser used by the tests, a no-op if it is already downloaded.
+# Skipped when CHROME_BIN points to an installed Chrome, as in CI.
+browser: dependencies
+	@test -n "$$CHROME_BIN" || pnpm exec playwright install --no-shell chromium
+
+test: browser
 
 lint test build watch: dependencies
 	pnpm run $@ $(ARGS)
